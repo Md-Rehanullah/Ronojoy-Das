@@ -554,3 +554,12 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
   .category-grid .art-card-title h3{margin:4px 0 0;font:600 clamp(18px,4.8vw,21px)/1.1 var(--font-sans);letter-spacing:-.035em;color:var(--paper)}
   .category-grid .art-card-title>.mono{flex:0 0 auto;font-size:8px}
 }
+
+/* Round the contact actions at every size and make them easier to tap on mobile. */
+.footer-direct-action{border-radius:9px;transition:transform .2s,box-shadow .2s,background .2s}
+.footer-direct-action:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(224,90,71,.2)}
+@media(max-width:760px){
+  .footer-direct-actions{gap:10px}
+  .footer-direct-action{justify-content:center;min-height:56px;padding:10px 9px;border-radius:11px;font-size:clamp(10px,3vw,12px);line-height:1.2;text-align:center}
+  .footer-direct-action span{min-width:0;overflow-wrap:anywhere}
+}
