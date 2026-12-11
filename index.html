@@ -115,6 +115,20 @@ main,header,section,footer,.hero,.featured,.about-grid,.photo,.contact-layout,.c
 .logo span{font-size:8px;color:#a8a49e}
 @media(max-width:760px){.logo strong{font-size:clamp(14px,3.4vw,16px)}.logo span{font-size:7px}}
 @media(max-width:430px){.logo{gap:5px}.logo strong{font-size:clamp(13px,4vw,14px)}}
+</style><style>
+/* Mobile header: preserve every navigation link in a second swipeable row. */
+@media(max-width:760px){
+  header{height:auto;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;gap:12px 14px;margin-inline:var(--gutter);padding:14px 0 8px}
+  header .logo{grid-column:1;grid-row:1;min-width:0}
+  header .nav-cta{grid-column:2;grid-row:1;justify-self:end;white-space:nowrap}
+  header nav{grid-column:1/-1;grid-row:2;display:flex!important;align-items:center;gap:clamp(16px,5vw,24px);width:100%;max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;white-space:nowrap;padding:2px 0 8px;scrollbar-width:thin;scrollbar-color:var(--red) #ffffff20;overscroll-behavior-x:contain;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}
+  header nav a,header nav a:nth-child(n){display:inline-flex!important;flex:0 0 auto}
+  .category-grid .card-meta{align-items:flex-start;gap:8px}
+  .category-grid .card-meta>div{min-width:0}
+  .category-grid .card-meta small{font:8px/1.45 'DM Mono',monospace;letter-spacing:.1em;color:var(--red)}
+  .category-grid .card-meta h3{margin:4px 0 0;font:600 clamp(18px,4.8vw,21px)/1.1 'Plus Jakarta Sans',sans-serif;letter-spacing:-.035em;color:var(--paper)}
+  .category-grid .card-meta .year{flex:0 0 auto;font-size:8px}
+}
 </style></head>
 <body>
   <div class="canvas-sheet" aria-hidden="true"></div>
