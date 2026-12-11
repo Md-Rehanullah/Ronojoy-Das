@@ -3,9 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex,nofollow">
+  <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="theme-color" content="#111110">
-  <title>Portfolio workroom — Ronojoy Das</title>
+  <meta name="description" content="Private portfolio workroom for authorized editors to organize and publish Ronojoy Das’s design and photography projects.">
+  <meta name="application-name" content="Ronojoy Das Portfolio Workroom">
+  <title>Private Portfolio Workroom | Ronojoy Das</title>
   <style>
     :root{color-scheme:dark;--ink:#f4f0e8;--muted:#aaa49a;--paper:#171716;--panel:#20201e;--line:#41403c;--accent:#ed604c;--green:#a8c8a0;font:16px/1.5 Arial,sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);min-height:100vh}main{width:min(920px,calc(100% - 36px));margin:0 auto;padding:46px 0 80px}.topline{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:40px}.brand{font-size:15px;font-weight:700;letter-spacing:.02em}.brand small{display:block;color:var(--muted);font-weight:400;font-size:11px;letter-spacing:.12em;text-transform:uppercase}h1{font-family:Georgia,serif;font-size:clamp(40px,8vw,74px);font-weight:400;letter-spacing:-.045em;line-height:.98;margin:0 0 12px}h1 em{color:var(--accent);font-weight:400}.intro{color:var(--muted);max-width:620px;margin:0 0 30px}.eyebrow{color:var(--accent);font-size:11px;letter-spacing:.16em;text-transform:uppercase}.panel{background:var(--panel);border:1px solid var(--line);padding:clamp(20px,4vw,34px);margin-top:20px}.panel h2{margin:0 0 6px;font-size:21px}.panel p{color:var(--muted);margin:5px 0 20px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.field{display:grid;gap:7px}.field.full{grid-column:1/-1}label{font-size:12px;color:#d5d0c6;letter-spacing:.06em;text-transform:uppercase}input,select,textarea{width:100%;border:1px solid #55534d;background:#141413;color:var(--ink);border-radius:3px;padding:13px 14px;font:inherit}textarea{min-height:110px;resize:vertical}input[type=file]{padding:11px;background:#171716}button,.button{border:0;border-radius:3px;background:var(--accent);color:#fff;padding:13px 18px;font:700 14px Arial,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:46px}button:hover,.button:hover{filter:brightness(1.08)}button:disabled{opacity:.55;cursor:wait}.secondary{background:transparent;border:1px solid var(--line);color:var(--ink)}.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}.hint{font-size:13px!important;color:var(--muted)!important}.notice{min-height:24px;color:var(--green);margin-top:12px;font-size:14px}.notice.error{color:#ff9b8d}.hidden{display:none!important}.userline{font:12px/1.4 monospace;color:var(--muted)}.rule{height:1px;background:var(--line);margin:26px 0}.footer{margin-top:30px;color:var(--muted);font:12px monospace}.footer a{color:var(--ink)}@media(max-width:620px){main{width:calc(100% - 24px);padding-top:26px}.topline{margin-bottom:30px}.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.panel{padding:18px}.actions>*{width:100%}}
   </style>
@@ -20,12 +22,12 @@
     <section class="panel" id="login-panel">
       <h2>Sign in</h2><p>Only the authorized portfolio account can upload work.</p>
       <form id="login-form" class="grid">
-        <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="username" value="mdrehanullah99@gmail.com" required></div>
+        <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="username" placeholder="Enter your email" required></div>
         <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div>
         <div class="field full"><button id="login-button" type="submit">Sign in to workroom</button></div>
       </form>
       <div class="notice" id="login-notice" role="status"></div>
-      <p class="hint">Create either authorized account in Supabase Authentication before signing in: mdrehanullah99@gmail.com or design.jpeg01@gmail.com.</p>
+      <p class="hint">Sign in with an account that has been authorized for this portfolio.</p>
     </section>
 
     <section class="panel hidden" id="manager-panel">
@@ -93,7 +95,7 @@
       document.getElementById("login-form").addEventListener("submit", async function (event) {
         event.preventDefault();
         const email = document.getElementById("email").value.trim().toLowerCase();
-        if (!allowedEmails.has(email)) { say(loginNotice, "Sign-in is restricted to mdrehanullah99@gmail.com or design.jpeg01@gmail.com.", true); return; }
+        if (!allowedEmails.has(email)) { say(loginNotice, "This account is not authorized for the portfolio workroom.", true); return; }
         const button = document.getElementById("login-button");
         button.disabled = true;
         say(loginNotice, "Signing in…", false);
