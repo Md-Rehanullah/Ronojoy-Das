@@ -533,3 +533,10 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 
 .footer-powered{display:inline-flex;align-items:center;gap:4px;padding:7px 10px;border:1px solid var(--accent);border-radius:2px;background:var(--accent);color:#fff;font:700 8px/1 var(--font-mono);letter-spacing:.035em;text-transform:none;box-shadow:0 5px 14px rgba(224,90,71,.25)}.footer-powered a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.7);padding-bottom:1px;transition:color .2s,border-color .2s}.footer-powered a::after{content:"↗";margin-left:4px;font-size:8px}.footer-powered a:hover{color:#fff1bd;border-color:#fff1bd}
 
+
+/* Give the name clear weight in the header while keeping the descriptor quiet. */
+.brand-mark{gap:6px}
+.brand-mark strong{font-size:18px;letter-spacing:-.04em;color:#fff;text-shadow:0 2px 14px rgba(224,90,71,.1)}
+.brand-mark span{font-size:8px;color:#a8a49e}
+@media(max-width:760px){.brand-mark strong{font-size:clamp(14px,3.4vw,16px)}.brand-mark span{font-size:7px}}
+@media(max-width:420px){.brand-mark{gap:5px}.brand-mark strong{font-size:clamp(13px,4vw,14px)}}

@@ -108,7 +108,14 @@ main,header,section,footer,.hero,.featured,.about-grid,.photo,.contact-layout,.c
   .featured .hero-inline-sticker{grid-column:2;justify-self:start;width:min(100%,260px);max-width:100%;margin:0}
   .hero-inline-sticker .avatar-caption{left:auto;right:calc(100% + 10px);top:16%;bottom:auto;width:min(145px,34vw);max-width:calc(36vw - 10px)}
 }
-</style><style>.footer-powered{display:inline-flex;align-items:center;gap:4px;padding:7px 10px;border:1px solid #e05a47;border-radius:2px;background:#e05a47;color:#fff;font:700 8px/1 'DM Mono',monospace;letter-spacing:.035em;text-transform:none;box-shadow:0 5px 14px #e05a4740}.footer-powered a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px solid #ffffffb3;padding-bottom:1px;transition:color .2s,border-color .2s}.footer-powered a::after{content:'↗';margin-left:4px;font-size:8px}.footer-powered a:hover{color:#fff1bd;border-color:#fff1bd}</style></head>
+</style><style>.footer-powered{display:inline-flex;align-items:center;gap:4px;padding:7px 10px;border:1px solid #e05a47;border-radius:2px;background:#e05a47;color:#fff;font:700 8px/1 'DM Mono',monospace;letter-spacing:.035em;text-transform:none;box-shadow:0 5px 14px #e05a4740}.footer-powered a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px solid #ffffffb3;padding-bottom:1px;transition:color .2s,border-color .2s}.footer-powered a::after{content:'↗';margin-left:4px;font-size:8px}.footer-powered a:hover{color:#fff1bd;border-color:#fff1bd}</style><style>
+/* Give the name clear weight in the header while keeping the descriptor quiet. */
+.logo{gap:6px}
+.logo strong{font-size:18px;letter-spacing:-.04em;color:#fff;text-shadow:0 2px 14px #e05a471a}
+.logo span{font-size:8px;color:#a8a49e}
+@media(max-width:760px){.logo strong{font-size:clamp(14px,3.4vw,16px)}.logo span{font-size:7px}}
+@media(max-width:430px){.logo{gap:5px}.logo strong{font-size:clamp(13px,4vw,14px)}}
+</style></head>
 <body>
   <div class="canvas-sheet" aria-hidden="true"></div>
   <header><a class="logo" href="#top" aria-label="Ronojoy Das, the designer, home"><strong>Ronojoy Das</strong><span>The designer</span></a><nav><a href="#work">Work</a><a href="#clients">Clients</a><a href="#about">About</a><a href="https://ronojoy-photography.netlify.app/" target="_blank">Photography ↗</a></nav><a class="nav-cta" href="mailto:design.jpeg01@gmail.com">Let’s talk ↗</a></header>
