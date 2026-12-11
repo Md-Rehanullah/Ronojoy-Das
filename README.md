@@ -25,4 +25,8 @@ The image cards use local copies in `public/artwork`. The actual portrait is use
 - Responsive, filterable artwork grid and modal detail view.
 - Approximate room-wall framing preview and print enquiry drawer.
 - Palette comparison slider on the Regalia poster.
-- Email draft enquiry flow; no database or account setup is required.
+- Email draft enquiry flow; the contact form does not store submissions in a database.
+
+## Supabase portfolio uploads
+
+The GitHub Pages HTML portfolio can load its artwork catalogue from Supabase and includes an owner workroom at `/admin.html`. Follow [`supabase/README.md`](supabase/README.md) to create the table and Storage policies, create Ronojoy’s owner login, and import the existing 34 category-organized images. The publishable key is in `portfolio-config.js`; never add a Supabase secret/service-role key to public site files.

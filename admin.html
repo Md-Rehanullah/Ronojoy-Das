@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#111110">
+  <title>Portfolio workroom — Ronojoy Das</title>
+  <style>
+    :root{color-scheme:dark;--ink:#f4f0e8;--muted:#aaa49a;--paper:#171716;--panel:#20201e;--line:#41403c;--accent:#ed604c;--green:#a8c8a0;font:16px/1.5 Arial,sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);min-height:100vh}main{width:min(920px,calc(100% - 36px));margin:0 auto;padding:46px 0 80px}.topline{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:40px}.brand{font-size:15px;font-weight:700;letter-spacing:.02em}.brand small{display:block;color:var(--muted);font-weight:400;font-size:11px;letter-spacing:.12em;text-transform:uppercase}h1{font-family:Georgia,serif;font-size:clamp(40px,8vw,74px);font-weight:400;letter-spacing:-.045em;line-height:.98;margin:0 0 12px}h1 em{color:var(--accent);font-weight:400}.intro{color:var(--muted);max-width:620px;margin:0 0 30px}.eyebrow{color:var(--accent);font-size:11px;letter-spacing:.16em;text-transform:uppercase}.panel{background:var(--panel);border:1px solid var(--line);padding:clamp(20px,4vw,34px);margin-top:20px}.panel h2{margin:0 0 6px;font-size:21px}.panel p{color:var(--muted);margin:5px 0 20px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.field{display:grid;gap:7px}.field.full{grid-column:1/-1}label{font-size:12px;color:#d5d0c6;letter-spacing:.06em;text-transform:uppercase}input,select,textarea{width:100%;border:1px solid #55534d;background:#141413;color:var(--ink);border-radius:3px;padding:13px 14px;font:inherit}textarea{min-height:110px;resize:vertical}input[type=file]{padding:11px;background:#171716}button,.button{border:0;border-radius:3px;background:var(--accent);color:#fff;padding:13px 18px;font:700 14px Arial,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:46px}button:hover,.button:hover{filter:brightness(1.08)}button:disabled{opacity:.55;cursor:wait}.secondary{background:transparent;border:1px solid var(--line);color:var(--ink)}.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}.hint{font-size:13px!important;color:var(--muted)!important}.notice{min-height:24px;color:var(--green);margin-top:12px;font-size:14px}.notice.error{color:#ff9b8d}.hidden{display:none!important}.userline{font:12px/1.4 monospace;color:var(--muted)}.rule{height:1px;background:var(--line);margin:26px 0}.footer{margin-top:30px;color:var(--muted);font:12px monospace}.footer a{color:var(--ink)}@media(max-width:620px){main{width:calc(100% - 24px);padding-top:26px}.topline{margin-bottom:30px}.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.panel{padding:18px}.actions>*{width:100%}}
+  </style>
+</head>
+<body>
+  <main>
+    <header class="topline"><div class="brand">Ronojoy Das<small>Portfolio workroom</small></div><a class="button secondary" href="index.html">View portfolio ↗</a></header>
+    <span class="eyebrow">Private content manager</span>
+    <h1>Put good work<br>in its <em>place.</em></h1>
+    <p class="intro">Sign in with Ronojoy’s authorized account to add artwork. Choose the matching category and the portfolio will place it under that heading when the page reloads.</p>
+
+    <section class="panel" id="login-panel">
+      <h2>Sign in</h2><p>Only the authorized portfolio account can upload work.</p>
+      <form id="login-form" class="grid">
+        <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="username" value="design.jpeg01@gmail.com" required></div>
+        <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div>
+        <div class="field full"><button id="login-button" type="submit">Sign in to workroom</button></div>
+      </form>
+      <div class="notice" id="login-notice" role="status"></div>
+      <p class="hint">The Ronojoy user must first be created in Supabase Authentication. The email must be design.jpeg01@gmail.com.</p>
+    </section>
+
+    <section class="panel hidden" id="manager-panel">
+      <div class="topline"><div class="userline" id="signed-in-as"></div><button class="secondary" id="logout-button" type="button">Sign out</button></div>
+      <h2>Add a new image</h2><p>Each upload is saved in its category folder and added to the portfolio catalogue.</p>
+      <form id="upload-form" class="grid">
+        <div class="field"><label for="category">Title / category</label><select id="category" required>
+          <option value="Poster design">Poster design</option><option value="Social media post">Social media post works</option><option value="Carousel design">Carousel design</option><option value="Printable design">Printable design</option><option value="Branding & Identity">Branding &amp; Identity</option><option value="Work for Shippin">Work for Shippin</option><option value="LinkedIn banner">LinkedIn banner</option><option value="Other works">Other works</option>
+        </select></div>
+        <div class="field"><label for="client">Brand / client</label><input id="client" maxlength="120" placeholder="e.g. Café Craveza"></div>
+        <div class="field"><label for="title">Artwork title</label><input id="title" maxlength="160" required placeholder="Name this piece"></div>
+        <div class="field"><label for="kind">Format</label><input id="kind" maxlength="80" placeholder="Poster, banner, campaign…"></div>
+        <div class="field full"><label for="caption">Caption / details</label><textarea id="caption" maxlength="1200" placeholder="Add the artwork caption or project context"></textarea></div>
+        <div class="field full"><label for="image">Image file</label><input id="image" type="file" accept="image/jpeg,image/png,image/webp,image/gif" required><span class="hint">JPG, PNG, WebP or GIF · maximum 15 MB.</span></div>
+        <div class="field full"><button id="upload-button" type="submit">Upload to selected category</button></div>
+      </form>
+      <div class="notice" id="upload-notice" role="status"></div>
+
+      <div class="rule"></div>
+      <h2>Import the existing portfolio folders</h2>
+      <p>For the first setup, choose the <b>Assets</b> folder that contains the eight category folders. The 34 titles and captions are matched from the portfolio manifest.</p>
+      <div class="field"><label for="directory">Select the Assets folder</label><input id="directory" type="file" webkitdirectory directory multiple></div>
+      <div class="actions"><button id="import-button" type="button" class="secondary">Import existing 34 images</button></div>
+      <div class="notice" id="import-notice" role="status"></div>
+      <p class="hint">The importer skips files already in the catalogue, so it is safe to retry after an interrupted upload.</p>
+    </section>
+    <div class="footer">Storage: Supabase · <a href="index.html">Return to portfolio</a></div>
+  </main>
+
+  <script src="portfolio-config.js"></script>
+  <script>
+    (function () {
+      const config = window.RONOJOY_SUPABASE;
+      const emailAllowed = "design.jpeg01@gmail.com";
+      const loginPanel = document.getElementById("login-panel");
+      const managerPanel = document.getElementById("manager-panel");
+      const loginNotice = document.getElementById("login-notice");
+      const uploadNotice = document.getElementById("upload-notice");
+      const importNotice = document.getElementById("import-notice");
+      let accessToken = sessionStorage.getItem("ronojoy_admin_access_token") || "";
+
+      function say(element, message, isError) {
+        element.textContent = message || "";
+        element.classList.toggle("error", Boolean(isError));
+      }
+      function headers(token) {
+        return { apikey: config.publishableKey, Authorization: "Bearer " + (token || config.publishableKey) };
+      }
+      function showManager(email) {
+        loginPanel.classList.add("hidden");
+        managerPanel.classList.remove("hidden");
+        document.getElementById("signed-in-as").textContent = "SIGNED IN · " + email;
+      }
+      function showLogin() {
+        managerPanel.classList.add("hidden");
+        loginPanel.classList.remove("hidden");
+      }
+      async function requestJson(url, options) {
+        const response = await fetch(url, options);
+        const payload = await response.json().catch(function () { return {}; });
+        if (!response.ok) throw new Error(payload.message || payload.msg || payload.error_description || payload.error || ("Request failed (" + response.status + ")"));
+        return payload;
+      }
+
+      document.getElementById("login-form").addEventListener("submit", async function (event) {
+        event.preventDefault();
+        const email = document.getElementById("email").value.trim().toLowerCase();
+        if (email !== emailAllowed) { say(loginNotice, "Sign-in is restricted to " + emailAllowed + ".", true); return; }
+        const button = document.getElementById("login-button");
+        button.disabled = true;
+        say(loginNotice, "Signing in…", false);
+        try {
+          const session = await requestJson(config.url + "/auth/v1/token?grant_type=password", {
+            method: "POST", headers: { apikey: config.publishableKey, "Content-Type": "application/json" },
+            body: JSON.stringify({ email: email, password: document.getElementById("password").value })
+          });
+          accessToken = session.access_token;
+          sessionStorage.setItem("ronojoy_admin_access_token", accessToken);
+          sessionStorage.setItem("ronojoy_admin_email", email);
+          showManager(email);
+          say(loginNotice, "", false);
+        } catch (error) {
+          say(loginNotice, error.message + " If this account has not been created yet, add it under Supabase Authentication → Users.", true);
+        } finally { button.disabled = false; }
+      });
+
+      document.getElementById("logout-button").addEventListener("click", function () {
+        accessToken = "";
+        sessionStorage.removeItem("ronojoy_admin_access_token");
+        sessionStorage.removeItem("ronojoy_admin_email");
+        showLogin();
+      });
+
+      const categorySlugs = {
+        "Poster design": "poster-design", "Social media post": "social-media-post-works",
+        "Carousel design": "carousel-design", "Printable design": "printable-design",
+        "Branding & Identity": "branding-identity", "Work for Shippin": "work-for-shippin",
+        "LinkedIn banner": "linkedin-banner", "Other works": "other-works"
+      };
+      function safeFilename(name) {
+        return String(name).normalize("NFKD").replace(/[^a-zA-Z0-9._-]+/g, "-").replace(/^-+|-+$/g, "").slice(-120) || "artwork";
+      }
+      function storageUrl(path) {
+        return config.url + "/storage/v1/object/" + encodeURIComponent(config.bucket) + "/" + path.split("/").map(encodeURIComponent).join("/");
+      }
+      function publicUrl(path) {
+        return config.url + "/storage/v1/object/public/" + encodeURIComponent(config.bucket) + "/" + path.split("/").map(encodeURIComponent).join("/");
+      }
+      async function insertRecord(values) {
+        return requestJson(config.url + "/rest/v1/portfolio_items", {
+          method: "POST", headers: Object.assign(headers(accessToken), { "Content-Type": "application/json", Prefer: "return=representation" }),
+          body: JSON.stringify(values)
+        });
+      }
+      async function uploadRecord(file, item, order) {
+        if (!file || !/^image\/(jpeg|png|webp|gif)$/.test(file.type)) throw new Error("Unsupported image type: " + (file && file.name));
+        if (file.size > 15 * 1024 * 1024) throw new Error("Image exceeds 15 MB: " + file.name);
+        const category = item.category;
+        const folder = categorySlugs[category];
+        if (!folder) throw new Error("Unknown category: " + category);
+        const path = folder + "/" + crypto.randomUUID() + "-" + safeFilename(file.name);
+        const uploaded = await fetch(storageUrl(path), {
+          method: "POST", headers: Object.assign(headers(accessToken), { "Content-Type": file.type, "x-upsert": "false", "cache-control": "3600" }), body: file
+        });
+        if (!uploaded.ok) {
+          const error = await uploaded.json().catch(function () { return {}; });
+          throw new Error(error.message || error.error || ("Image upload failed (" + uploaded.status + ")"));
+        }
+        const row = {
+          category: category, title: item.title, client: item.client || "", kind: item.kind || "Design",
+          caption: item.caption || "", alt_text: item.alt || item.title, file_path: path,
+          source_name: item.sourceName || file.name, sort_order: Number(item.sortOrder || order || Date.now()), is_published: true
+        };
+        try {
+          await insertRecord(row);
+        } catch (error) {
+          await fetch(config.url + "/storage/v1/object/" + encodeURIComponent(config.bucket), {
+            method: "DELETE", headers: Object.assign(headers(accessToken), { "Content-Type": "application/json" }),
+            body: JSON.stringify({ prefixes: [path] })
+          }).catch(function () {});
+          throw error;
+        }
+        return { row: row, url: publicUrl(path) };
+      }
+
+      document.getElementById("upload-form").addEventListener("submit", async function (event) {
+        event.preventDefault();
+        const button = document.getElementById("upload-button");
+        const file = document.getElementById("image").files[0];
+        button.disabled = true;
+        say(uploadNotice, "Uploading image and saving its category…", false);
+        const title = document.getElementById("title").value.trim();
+        try {
+          await uploadRecord(file, {
+            category: document.getElementById("category").value,
+            title: title,
+            client: document.getElementById("client").value.trim(),
+            kind: document.getElementById("kind").value.trim() || "Design",
+            caption: document.getElementById("caption").value.trim(),
+            alt: title,
+            sourceName: file.name,
+            sortOrder: Date.now()
+          }, Date.now());
+          say(uploadNotice, "Uploaded. It will appear under the selected category when the portfolio is refreshed.", false);
+          document.getElementById("upload-form").reset();
+        } catch (error) { say(uploadNotice, error.message, true); }
+        finally { button.disabled = false; }
+      });
+
+      document.getElementById("import-button").addEventListener("click", async function () {
+        const button = document.getElementById("import-button");
+        const selected = Array.from(document.getElementById("directory").files || []);
+        if (!selected.length) { say(importNotice, "Choose the Assets folder first.", true); return; }
+        button.disabled = true;
+        try {
+          const manifestResponse = await fetch("supabase/asset-map.json", { cache: "no-store" });
+          if (!manifestResponse.ok) throw new Error("Could not load the artwork manifest. Open the deployed site from its root folder.");
+          const manifest = await manifestResponse.json();
+          const byKey = new Map(manifest.map(function (item) { return [item.folder.toLowerCase() + "/" + item.filename.toLowerCase(), item]; }));
+          const filesByKey = new Map();
+          selected.forEach(function (file) {
+            const pieces = (file.webkitRelativePath || file.name).split("/");
+            const key = pieces.length > 1 ? pieces[pieces.length - 2].toLowerCase() + "/" + file.name.toLowerCase() : "";
+            if (key) filesByKey.set(key, file);
+          });
+          const matched = manifest.map(function (item) {
+            const file = filesByKey.get(item.folder.toLowerCase() + "/" + item.filename.toLowerCase());
+            return file ? { item: item, file: file } : null;
+          }).filter(Boolean);
+          if (!matched.length) throw new Error("No matching category images found. Select the Assets folder that contains the eight category folders.");
+          let done = 0, failed = [];
+          for (const entry of matched) {
+            say(importNotice, "Importing " + (done + 1) + " of " + matched.length + "…", false);
+            try {
+              await uploadRecord(entry.file, {
+                category: entry.item.category, title: entry.item.title, client: entry.item.client,
+                kind: entry.item.kind, caption: entry.item.caption, alt: entry.item.title,
+                sourceName: entry.item.filename, sortOrder: entry.item.sortOrder
+              }, entry.item.sortOrder);
+              done++;
+            } catch (error) {
+              if (/duplicate key|23505|already exists/i.test(error.message)) { done++; continue; }
+              failed.push(entry.item.filename + ": " + error.message);
+            }
+          }
+          if (failed.length) say(importNotice, "Imported/skipped " + done + " of " + matched.length + ". Issues: " + failed.slice(0, 4).join(" · "), true);
+          else say(importNotice, "Finished. " + done + " of " + matched.length + " images are in Supabase. Refresh the portfolio to see them.", false);
+        } catch (error) { say(importNotice, error.message, true); }
+        finally { button.disabled = false; }
+      });
+
+      if (accessToken && sessionStorage.getItem("ronojoy_admin_email") === emailAllowed) showManager(emailAllowed);
+    })();
+  </script>
+</body>
+</html>
