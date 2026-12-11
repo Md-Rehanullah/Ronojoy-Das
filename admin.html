@@ -20,12 +20,12 @@
     <section class="panel" id="login-panel">
       <h2>Sign in</h2><p>Only the authorized portfolio account can upload work.</p>
       <form id="login-form" class="grid">
-        <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="username" value="design.jpeg01@gmail.com" required></div>
+        <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="username" value="mdrehanullah99@gmail.com" required></div>
         <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div>
         <div class="field full"><button id="login-button" type="submit">Sign in to workroom</button></div>
       </form>
       <div class="notice" id="login-notice" role="status"></div>
-      <p class="hint">The Ronojoy user must first be created in Supabase Authentication. The email must be design.jpeg01@gmail.com.</p>
+      <p class="hint">Create this owner account in Supabase Authentication before signing in: mdrehanullah99@gmail.com.</p>
     </section>
 
     <section class="panel hidden" id="manager-panel">
@@ -59,7 +59,7 @@
   <script>
     (function () {
       const config = window.RONOJOY_SUPABASE;
-      const emailAllowed = "design.jpeg01@gmail.com";
+      const emailAllowed = "mdrehanullah99@gmail.com";
       const loginPanel = document.getElementById("login-panel");
       const managerPanel = document.getElementById("manager-panel");
       const loginNotice = document.getElementById("login-notice");
