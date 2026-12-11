@@ -25,7 +25,7 @@
         <div class="field full"><button id="login-button" type="submit">Sign in to workroom</button></div>
       </form>
       <div class="notice" id="login-notice" role="status"></div>
-      <p class="hint">Create this owner account in Supabase Authentication before signing in: mdrehanullah99@gmail.com.</p>
+      <p class="hint">Create either authorized account in Supabase Authentication before signing in: mdrehanullah99@gmail.com or design.jpeg01@gmail.com.</p>
     </section>
 
     <section class="panel hidden" id="manager-panel">
@@ -59,7 +59,7 @@
   <script>
     (function () {
       const config = window.RONOJOY_SUPABASE;
-      const emailAllowed = "mdrehanullah99@gmail.com";
+      const allowedEmails = new Set(["mdrehanullah99@gmail.com", "design.jpeg01@gmail.com"]);
       const loginPanel = document.getElementById("login-panel");
       const managerPanel = document.getElementById("manager-panel");
       const loginNotice = document.getElementById("login-notice");
@@ -93,7 +93,7 @@
       document.getElementById("login-form").addEventListener("submit", async function (event) {
         event.preventDefault();
         const email = document.getElementById("email").value.trim().toLowerCase();
-        if (email !== emailAllowed) { say(loginNotice, "Sign-in is restricted to " + emailAllowed + ".", true); return; }
+        if (!allowedEmails.has(email)) { say(loginNotice, "Sign-in is restricted to mdrehanullah99@gmail.com or design.jpeg01@gmail.com.", true); return; }
         const button = document.getElementById("login-button");
         button.disabled = true;
         say(loginNotice, "Signing in…", false);
@@ -237,7 +237,8 @@
         finally { button.disabled = false; }
       });
 
-      if (accessToken && sessionStorage.getItem("ronojoy_admin_email") === emailAllowed) showManager(emailAllowed);
+      const savedEmail = sessionStorage.getItem("ronojoy_admin_email");
+      if (accessToken && savedEmail && allowedEmails.has(savedEmail)) showManager(savedEmail);
     })();
   </script>
 </body>
