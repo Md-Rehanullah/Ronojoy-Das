@@ -13,7 +13,7 @@ export const portfolioProfile = {
   sourcePhoneFooter: "+91 86177 27016",
   statement: "Design is not just what you see, it’s how it makes you feel.",
   closingLine: "Every design tells a story, let’s create yours.",
-  bio: "Self-taught graphic designer with experience working with 10+ corporate clients and completing multiple internships. Specializes in high-impact printable and social media designs built to attract customers and drive engagement.",
+  bio: "Ronojoy Das is a graphic designer and photographer based in Kolkata, India. His portfolio includes poster design, brand identity, social media posts and carousels, printable design and photography. Self-taught, with experience working with 10+ corporate clients and completing multiple internships, he specializes in high-impact print and social media design.",
   education: "Schooling from Grace Ling Liang English School; currently in Class 10, as stated on the source portfolio.",
   experience: [
     { client: "Shippin", detail: "Worked for Shippin (2024–2025)." },

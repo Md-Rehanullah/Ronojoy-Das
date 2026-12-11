@@ -46,7 +46,7 @@ export function HeroSection({ onCommission }: { onCommission: () => void }) {
 
       <div className="hero-grid">
         <div className="hero-copy">
-          <div className="hero-kicker"><span className="live-dot" /> Independent designer & photographer · Kolkata, India</div>
+          <div className="hero-kicker"><span className="live-dot" /> Graphic designer & photographer · Kolkata, India</div>
           <h1>
             <span className="hero-title-line">Ideas</span>
             <span className="hero-title-line title-indent">with a</span>
